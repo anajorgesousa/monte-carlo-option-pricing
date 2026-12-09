@@ -16,7 +16,7 @@ The share price follows a lognormal model under the risk-neutral assumption, so 
 
 ## Notebook
 
-`monte_carlo_call_option.ipynb` – simulates the share price at maturity, calculates the option payoff in each scenario, discounts the average payoff to today, compares the estimate with the Black–Scholes price, builds a 95% confidence interval and shows how the estimate changes as the number of simulations grows from 100 to one million.
+`monte_carlo_call_option.ipynb` – simulates the share price at maturity, calculates the option payoff in each scenario, discounts the average payoff to today, compares the estimate with the Black–Scholes price, builds a 95% confidence interval, shows how the estimate changes as the number of simulations grows from 100 to one million, and estimates the delta and the sensitivity of the price to volatility.
 
 ## Main findings
 
@@ -24,6 +24,8 @@ The share price follows a lognormal model under the risk-neutral assumption, so 
 - The option pays something in 41.9% of the scenarios.
 - The half-width of the interval falls from 1.52 euros with 100 simulations to 0.025 euros with one million, in line with the 1/√n rule.
 - With 100 simulations, the interval does not contain the exact price, because most payoffs are zero and the normal approximation behind the interval is poor with so few scenarios.
+- The delta estimated by simulation is 0.4985, close to the Black–Scholes delta of 0.5016. Using the same random numbers for both prices keeps the simulation noise out of the difference.
+- Moving the volatility from 20% to 15% or 25% changes the price by about 2 euros, far more than the simulation error. The main uncertainty in the price is the volatility assumption, not the numerical method.
 
 ## Limitations
 
